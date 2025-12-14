@@ -1,0 +1,226 @@
+✅ YOUR MONEY ZONES (FOCUS HERE)
+
+You are hunting logic + trust failures, specifically:
+
+1️⃣ Identity & Authentication (TOP PRIORITY)
+
+Why: Fintech + identity = 🔥
+
+Focus on:
+
+Signup flow
+
+Email verification
+
+Account linking
+
+Password reset
+
+Session handling
+
+Token lifecycle
+
+Ask:
+
+Can identity be confused?
+
+Can accounts be merged?
+
+Can state be reused or replayed?
+
+2️⃣ Authorization & IDOR (VERY STRONG HERE)
+
+Why: Portfolios, balances, statements = sensitive objects.
+
+Look for:
+
+User IDs
+
+Portfolio IDs
+
+Transaction IDs
+
+Statement IDs
+
+Ask:
+
+Can I view another user’s data?
+
+Can I act on it?
+
+Can I escalate impact?
+
+IDOR + finance = high severity.
+
+3️⃣ State & Workflow Bugs (UNDERHUNTED)
+
+Why: Systems assume order.
+
+Hunt:
+
+Trade lifecycle
+
+Pending vs completed
+
+Cancel / retry
+
+Deposit / withdraw
+
+Portfolio changes
+
+Ask:
+
+What happens if I skip steps?
+
+Replay requests?
+
+Change state manually?
+
+4️⃣ API Trust Bugs (QUIET GOLD)
+
+Why: Frontend lies. APIs trust.
+
+Look for:
+
+Hidden parameters
+
+Client-side enforced rules
+
+Mobile vs web differences
+
+Boolean flags
+
+Role parameters
+
+Ask:
+
+What is the backend trusting from the frontend?
+
+🧭 PART 3: YOUR ONE FEATURE SET (NO SCATTERING)
+
+You do NOT hunt everything.
+
+Your recommended starting focus:
+
+👉 Account + Portfolio Access & Authorization
+
+Why?
+
+Central to the business
+
+High impact
+
+Reused across the app
+
+Rich with IDs and permissions
+
+You live here.
+
+🧪 PART 4: THE 7-DAY KINSO DEEP-DIVE PLAN
+DAY 1–2: LEARNING ONLY (NO ATTACKS)
+
+Your only job: understand the system.
+
+Create your account
+
+Navigate all portfolio views
+
+Watch API traffic
+
+Label endpoints mentally
+
+Note IDs, roles, states
+
+Questions to answer:
+
+What objects exist?
+
+Who owns them?
+
+What rules protect them?
+
+No hacking yet.
+
+DAY 3–4: BREAK TRUST (FIRST BUG PHASE)
+
+Now you gently push boundaries.
+
+Focus on:
+
+ID tampering
+
+Role confusion
+
+Missing checks
+
+Accessing things “not meant for you”
+
+You’re asking:
+
+“What does the system assume about me?”
+
+DAY 5: REPEAT & DEEPEN
+
+This is where others quit.
+
+Re-test endpoints
+
+Try same actions in different order
+
+Replay requests
+
+Modify state-related params
+
+Second bugs live here.
+
+DAY 6: POLISH & CHAIN
+
+If you find something:
+
+Can it escalate?
+
+Can it chain?
+
+Can it affect real money or accounts?
+
+Impact > quantity.
+
+DAY 7: REPORT LIKE A PRO
+
+Clear reproduction
+
+One bug per report
+
+Explain why it happens
+
+Explain why it matters
+
+You’re building trust, not just cash.
+
+🧠 PART 5: HOW TO THINK WHILE TESTING (THIS IS KEY)
+
+Instead of:
+
+“What payload can I try?”
+
+Ask:
+
+“What is the system trusting right now?”
+
+Examples:
+
+Trusting user-supplied IDs
+
+Trusting frontend validation
+
+Trusting order of operations
+
+Trusting role context
+
+Trusting session state
+
+Trust is always the crack.
+
+⚖️ PART 6: IS THIS WORTH STAYING ON LONGER?
+
+
