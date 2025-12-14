@@ -1,0 +1,230 @@
+🎯 NEXT MOVE: YOUR FIRST REAL HUNT (SYFE, DONE RIGHT)
+
+We are going to do ONE thing only next:
+
+Map the Account + Portfolio access logic and hunt IDOR / auth bugs
+
+This is the highest-ROI entry point for Syfe.
+
+STEP 1: YOUR FEATURE SET (LOCK THIS IN)
+
+You are hunting:
+
+Account → Portfolio → Access & Authorization
+
+Not trades yet.
+Not payments yet.
+Not rate limits.
+Not UI.
+
+Why this first?
+
+Central to the business
+
+Reused everywhere
+
+Full of IDs
+
+Full of trust assumptions
+
+Common source of high-severity bugs in fintech
+
+You live here until proven otherwise.
+
+STEP 2: WHAT “MAPPING” MEANS (SIMPLE VERSION)
+
+You are not attacking yet.
+
+You are answering 5 questions.
+
+Your ONLY questions this phase:
+
+What objects exist?
+
+Who owns them?
+
+How are they identified?
+
+Who is allowed to access them?
+
+How is that enforced?
+
+That’s it.
+
+STEP 3: PRACTICAL MAPPING (WHAT YOU ACTUALLY DO)
+🔍 Open Burp. Log in normally.
+
+Then do this calmly:
+
+A. Navigate the app like a real user
+
+Dashboard
+
+Portfolio view
+
+Statements
+
+Any “details” pages
+
+Settings related to accounts
+
+Don’t touch anything weird yet.
+
+B. Watch the Proxy → HTTP History
+
+You are looking for:
+
+/account
+
+/user
+
+/profile
+
+/portfolio
+
+/holdings
+
+/statements
+
+/transactions
+
+You will see patterns like:
+
+user_id
+
+account_id
+
+portfolio_id
+
+client_id
+
+UUIDs or numeric IDs
+
+These are attack surfaces, not bugs yet.
+
+STEP 4: BUILD A MENTAL MAP (NO NOTES NEEDED YET)
+
+Ask yourself:
+
+Does each portfolio belong to exactly one user?
+
+Are IDs passed from the frontend?
+
+Are IDs predictable or opaque?
+
+Are there multiple IDs in the same request?
+
+Is access controlled by session, role, or both?
+
+If you can answer these, you’re already ahead of 80% of hunters.
+
+STEP 5: YOUR FIRST SAFE TEST (VERY IMPORTANT)
+
+We now do one single, safe trust test.
+
+The Test
+
+Pick one GET request that:
+
+Fetches portfolio details
+
+Includes an ID
+
+Returns sensitive data
+
+Example pattern:
+
+GET /api/portfolio?id=12345
+
+
+Now ask ONE question:
+
+“What happens if this ID is wrong but still valid?”
+
+You do NOT:
+
+brute force
+
+enumerate
+
+automate
+
+touch other users’ real data
+
+You test logic, not scale.
+
+STEP 6: WHAT YOU’RE LOOKING FOR (CLEAR SIGNS)
+
+🚨 Red flags:
+
+Data loads when ID is changed
+
+Partial data loads
+
+Error messages change meaningfully
+
+Backend responds differently than expected
+
+UI blocks but API responds
+
+Even small anomalies matter.
+
+STEP 7: IF NOTHING BREAKS (THIS IS NORMAL)
+
+If nothing breaks yet, that’s fine.
+
+Kinso expects this.
+
+You then:
+
+Test the same endpoint in a different flow
+
+Try the same ID in another endpoint
+
+Look for related endpoints using the same ID
+
+You are learning the guardrails.
+
+STEP 8: WHAT SUCCESS LOOKS LIKE THIS WEEK
+
+By the end of this week, success is:
+
+✔ You understand how portfolios are linked to users
+✔ You can explain how access control works
+✔ You know where IDs live
+✔ You know which endpoints enforce auth correctly
+✔ You’ve identified where bugs would exist if present
+
+You do not need a report yet.
+
+Understanding precedes exploitation.
+
+STEP 9: WHY THIS IS EXACTLY THE KINSO METHOD
+
+This is:
+
+Manual
+
+Focused
+
+Logic-first
+
+Quiet
+
+Patient
+
+High-leverage
+
+Most hunters skip this and jump to payloads.
+
+You’re building structural understanding.
+
+That’s how million-dollar hunters think.
+
+WHAT I WILL DO NEXT FOR YOU (AUTOMATICALLY)
+
+In the next message, I can:
+
+🧠 Give you a fintech IDOR logic checklist
+
+🔐 Walk you through auth vs authorization mistakes
